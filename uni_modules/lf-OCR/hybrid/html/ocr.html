@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>lf-OCR Engine</title>
+    <script src="ort.min.js"></script>
+    <script src="opencv.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+      }
+      canvas {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <!-- 使用 ES 模块加载 esearch-ocr -->
+    <script type="module">
+      import { init as paddleInit, ocr as paddleOCR } from "./esearch-ocr.js";
+
+      // 暴露到全局
+      window.Paddle = {
+        init: paddleInit,
+        recognize: paddleOCR,
+      };
+
+      // 触发初始化
+      window.dispatchEvent(new Event("paddleReady"));
+    </script>
+
+    <script>
+      // 状态
+      let isOCRReady = false;
+      let ocrFunction = null; // 保存 OCR 函数
+      let messageQueue = [];
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+
+      /**
+       * 向父页面发送回调
+       */
+      function sendCallback(data) {
+        if (typeof window.__parentCallback__ === "function") {
+          try {
+            window.__parentCallback__(data);
+          } catch (e) {
+            console.error("[lf-OCR] 回调失败:", e);
+          }
+        } else {
+          // 缓存消息
+          messageQueue.push(data);
+        }
+      }
+
+      /**
+       * 刷新缓存的消息
+       */
+      function flushMessageQueue() {
+        if (
+          typeof window.__parentCallback__ === "function" &&
+          messageQueue.length > 0
+        ) {
+          messageQueue.forEach((msg) => {
+            try {
+              window.__parentCallback__(msg);
+            } catch (e) {
+              console.error("[lf-OCR] 刷新消息失败:", e);
+            }
+          });
+          messageQueue = [];
+        }
+      }
+
+      // 监听 __parentCallback__ 设置
+      Object.defineProperty(window, "__parentCallback__", {
+        set: function (fn) {
+          this._parentCallback = fn;
+          // 刷新队列
+          setTimeout(flushMessageQueue, 0);
+        },
+        get: function () {
+          return this._parentCallback;
+        },
+        configurable: true,
+      });
+
+      /**
+       * 发送进度信息
+       */
+      function sendProgress(message) {
+        sendCallback({ type: "OCR_PROGRESS", message: message });
+      }
+
+      /**
+       * 等待依赖加载并初始化
+       */
+      async function initEngine() {
+        const ASSETS_PATH = "models/";
+
+        try {
+          sendProgress("加载 OpenCV...");
+
+          // 等待 OpenCV 加载
+          while (typeof cv === "undefined" || !cv.Mat) {
+            await new Promise((r) => setTimeout(r, 100));
+          }
+
+          sendProgress("加载 PaddleOCR...");
+
+          // 等待 PaddleOCR 加载（通过 ES 模块）
+          while (typeof window.Paddle === "undefined") {
+            await new Promise((r) => setTimeout(r, 100));
+          }
+
+          sendProgress("加载字典...");
+
+          // 加载字典
+          const dic = await new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", ASSETS_PATH + "ppocr_keys_v1.txt", true);
+            xhr.onload = () => {
+              if (xhr.status === 200 || xhr.status === 0) {
+                resolve(xhr.responseText);
+              } else {
+                reject(new Error("加载字典失败"));
+              }
+            };
+            xhr.onerror = () => reject(new Error("加载字典失败"));
+            xhr.send();
+          });
+
+          // 加载模型为 Blob URL
+          const loadModelAsBlob = (filename) =>
+            new Promise((resolve, reject) => {
+              const xhr = new XMLHttpRequest();
+              xhr.open("GET", ASSETS_PATH + filename, true);
+              xhr.responseType = "blob";
+              xhr.onload = () => {
+                if (xhr.status === 200 || xhr.status === 0) {
+                  resolve(URL.createObjectURL(xhr.response));
+                } else {
+                  reject(new Error(`加载 ${filename} 失败`));
+                }
+              };
+              xhr.onerror = () => reject(new Error(`加载 ${filename} 失败`));
+              xhr.send();
+            });
+
+          sendProgress("加载检测模型...");
+          const detBlobUrl = await loadModelAsBlob("ppocr_det.onnx");
+
+          sendProgress("加载识别模型...");
+          const recBlobUrl = await loadModelAsBlob("ppocr_rec.onnx");
+
+          // 初始化 PaddleOCR - 保存返回的 ocr 函数
+          const paddleResult = await window.Paddle.init({
+            detPath: detBlobUrl,
+            recPath: recBlobUrl,
+            dic: dic,
+            ort: ort,
+            node: false,
+            cv: cv,
+          });
+
+          // 保存 OCR 函数
+          ocrFunction = paddleResult.ocr;
+
+          isOCRReady = true;
+
+          // 通知父页面
+          sendCallback({ type: "OCR_READY" });
+        } catch (error) {
+          console.error("[lf-OCR] 初始化失败:", error);
+          sendCallback({ type: "OCR_ERROR", message: error.message });
+        }
+      }
+
+      /**
+       * 识别图片（供 evalJS 调用）
+       */
+      window.__recognize__ = async function (callbackId, imagePath, template) {
+        if (!isOCRReady) {
+          sendCallback({
+            type: "OCR_ERROR",
+            callbackId: callbackId,
+            message: "引擎未就绪",
+          });
+          return;
+        }
+
+        try {
+          const startTime = Date.now();
+
+          // 加载图片
+          const img = await loadImage(imagePath);
+
+          // 绘制到 canvas
+          const MAX_SIZE = 1200;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_SIZE || height > MAX_SIZE) {
+            const ratio = Math.min(MAX_SIZE / width, MAX_SIZE / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          ctx.drawImage(img, 0, 0, width, height);
+
+          // 获取图像数据
+          const imageData = ctx.getImageData(0, 0, width, height);
+
+          // OCR 识别 - 使用保存的 ocr 函数
+          const result = await ocrFunction(imageData);
+          const duration = Date.now() - startTime;
+
+          // 处理结果 - esearch-ocr 返回 { src, parragraphs, ... }
+          let rawText = "";
+          let textArray = result.src || [];
+          if (Array.isArray(textArray) && textArray.length > 0) {
+            rawText = textArray
+              .map((item) => {
+                if (typeof item === "string") return item;
+                return item.text || "";
+              })
+              .join("\n");
+          }
+
+          // 把 result.src 处理成纯字符串数组，并进行深度清洗以减小 payload
+          const cleanLines = (Array.isArray(textArray) ? textArray : [])
+            .map((item) => {
+              if (typeof item === "string") return item;
+              return item.text || "";
+            })
+            // 过滤掉超长文本 (如银行卡背面协议)
+            .filter((line) => line && line.length <= 50)
+            // 过滤掉纯英文/符号的冗余长文本 (针对驾驶证/身份证的英文翻译)
+            .filter((line) => {
+              if (/[\u4e00-\u9fa5\d]/.test(line)) return true;
+              if (line.length > 10) return false;
+              if (/Sex|Date|Birth|Address|Name|Republic/i.test(line))
+                return false;
+              return true;
+            });
+
+          sendCallback({
+            type: "OCR_RESULT",
+            callbackId: callbackId,
+            // text: rawText, // 移除：由SDK根据lines重建
+            // rawText: rawText, // 移除：减少payload体积，防止 URL 超长
+            duration: duration,
+            lines: cleanLines,
+          });
+        } catch (error) {
+          console.error("[lf-OCR] 识别失败:", error);
+          sendCallback({
+            type: "OCR_ERROR",
+            callbackId: callbackId,
+            message: error.message || "识别失败",
+          });
+        }
+      };
+
+      /**
+       * 加载图片
+       */
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => resolve(img);
+          img.onerror = (e) => reject(new Error("图片加载失败"));
+          img.src = src;
+        });
+      }
+
+      // 页面加载后初始化
+      window.addEventListener("load", initEngine);
+    </script>
+  </body>
+</html>

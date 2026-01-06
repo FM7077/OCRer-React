@@ -1,0 +1,74 @@
+{
+  "id": "lf-OCR",
+  "displayName": "lf-OCR 离线识别",
+  "version": "1.0.0",
+  "description": "基于 PaddleOCR 的纯离线 OCR 识别插件，支持身份证、银行卡、驾驶证及通用文字识别",
+  "keywords": [
+    "OCR",
+    "离线识别",
+    "PaddleOCR",
+    "身份证",
+    "银行卡",
+    "驾驶证",
+    "文字识别"
+  ],
+  "repository": "",
+  "engines": {
+    "HBuilderX": "^3.1.0"
+  },
+  "dcloudext": {
+    "type": "component-vue",
+    "sale": {
+      "regular": {
+        "price": "0.00"
+      }
+    },
+    "contact": {
+      "qq": ""
+    },
+    "declaration": {
+      "ads": "无",
+      "data": "插件不采集任何数据",
+      "permissions": "无"
+    },
+    "npmurl": ""
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "cloud": {
+        "tcb": "n",
+        "aliyun": "n"
+      },
+      "client": {
+        "Vue": {
+          "vue2": "y",
+          "vue3": "y"
+        },
+        "App": {
+          "app-android": "y",
+          "app-ios": "y"
+        },
+        "H5-mobile": {
+          "Safari": "y",
+          "Android Browser": "y",
+          "Chrome": "y"
+        },
+        "H5-pc": {
+          "Chrome": "y",
+          "Firefox": "y",
+          "Safari": "y",
+          "Edge": "y"
+        },
+        "小程序": {
+          "mp-weixin": "n",
+          "mp-alipay": "n",
+          "mp-baidu": "n",
+          "mp-toutiao": "n",
+          "mp-qq": "n"
+        }
+      }
+    }
+  }
+}

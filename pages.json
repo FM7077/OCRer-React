@@ -1,0 +1,19 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "lf-OCR 离线识别",
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "lf-OCR",
+    "navigationBarBackgroundColor": "#667eea",
+    "backgroundColor": "#1a1a2e"
+  },
+  "uniIdRouter": {}
+}

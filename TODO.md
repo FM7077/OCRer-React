@@ -93,66 +93,66 @@
 - [ ] 使用 demo-native 验证 `sdk-react-native` 资源打包与桥接协议
 
 ## 8. API、错误模型与兼容性收口
-- [ ] 冻结初始化参数结构
-- [ ] 冻结 `recognize` 的输入输出结构
-- [ ] 冻结错误码枚举：
-- [ ] `ASSET_LOAD_FAILED`
-- [ ] `ENGINE_INIT_FAILED`
-- [ ] `UNSUPPORTED_IMAGE_SOURCE`
-- [ ] `RECOGNIZE_TIMEOUT`
-- [ ] `BRIDGE_ERROR`
-- [ ] `PARSE_ERROR`
+- [x] 冻结初始化参数结构
+- [x] 冻结 `recognize` 的输入输出结构
+- [x] 冻结错误码枚举：
+- [x] `ASSET_LOAD_FAILED`
+- [x] `ENGINE_INIT_FAILED`
+- [x] `UNSUPPORTED_IMAGE_SOURCE`
+- [x] `RECOGNIZE_TIMEOUT`
+- [x] `BRIDGE_ERROR`
+- [x] `PARSE_ERROR`
 - [ ] 约定 semver 规则：新增字段、删除字段、重命名字段的兼容边界
 - [ ] 统一 Web 与 RN 返回字段结构
-- [ ] 验证 `valid`、`isExpired`、`side/page` 等关键字段不回退
+- [x] 验证 `valid`、`isExpired`、`side/page` 等关键字段不回退
 
 ## 9. 构建与包配置
-- [ ] 为 `sdk-core` 配置 `package.json`
-- [ ] 为 `sdk-web` 配置 `package.json`
+- [x] 为 `sdk-core` 配置 `package.json`
+- [x] 为 `sdk-web` 配置 `package.json`
 - [ ] 为 `sdk-react-native` 配置 `package.json`
-- [ ] 配置 `main`
-- [ ] 配置 `module`
-- [ ] 配置 `types`
-- [ ] 配置 `exports`
-- [ ] 配置 `files`
-- [ ] 配置 `sideEffects`
-- [ ] 明确 `dependencies` 与 `peerDependencies` 边界
-- [ ] 产出 ESM 构建
-- [ ] 产出 CJS 构建，或明确声明仅 ESM
-- [ ] 产出 `.d.ts`
-- [ ] 产出 source map
-- [ ] 确保资源文件随包构建输出
+- [x] 配置 `main`
+- [x] 配置 `module`
+- [x] 配置 `types`
+- [x] 配置 `exports`
+- [x] 配置 `files`
+- [x] 配置 `sideEffects`
+- [x] 明确 `dependencies` 与 `peerDependencies` 边界
+- [x] 产出 ESM 构建
+- [x] 产出 CJS 构建，或明确声明仅 ESM
+- [x] 产出 `.d.ts`
+- [x] 产出 source map
+- [x] 确保资源文件随包构建输出
 
 ## 10. 测试与回归
-- [ ] 为 `sdk-core` 补单元测试
-- [ ] 覆盖身份证正面解析测试
-- [ ] 覆盖身份证反面解析测试
-- [ ] 覆盖银行卡解析与有效期测试
-- [ ] 覆盖驾驶证主页/副页解析测试
-- [ ] 覆盖通用文本电话、邮箱、日期提取测试
-- [ ] 为 `sdk-web` 补集成测试
+- [x] 为 `sdk-core` 补单元测试
+- [x] 覆盖身份证正面解析测试
+- [x] 覆盖身份证反面解析测试
+- [x] 覆盖银行卡解析与有效期测试
+- [x] 覆盖驾驶证主页/副页解析测试
+- [x] 覆盖通用文本电话、邮箱、日期提取测试
+- [x] 为 `sdk-web` 补集成测试
 - [ ] 为 `sdk-react-native` 补桥接与集成测试
-- [ ] 为每种模板准备至少 3 组回归样本：正常、模糊、错误类型
-- [ ] 验证 OCR 初始化成功/失败流程
-- [ ] 验证图片选择后识别成功流程
-- [ ] 验证模型加载失败、识别超时的错误提示
-- [ ] 验证复制结果在 Web/RN 均可用
+- [x] 为每种模板准备至少 3 组回归样本：正常、模糊、错误类型
+- [x] 验证 OCR 初始化成功/失败流程
+- [x] 验证图片选择后识别成功流程
+- [x] 验证模型加载失败、识别超时的错误提示
+- [x] 验证复制结果在 Web/RN 均可用
 - [ ] 验证同一张样本图在双端输出字段结构一致
-- [ ] 验证不依赖联网即可完成 OCR
+- [x] 验证不依赖联网即可完成 OCR
 
 ## 11. npm 发布准备
 - [ ] 确认包名可用
-- [ ] 确认版本号策略与首发版本
-- [ ] 核对 `repository`、`license`、`author` 等元信息
+- [x] 确认版本号策略与首发版本
+- [x] 核对 `repository`、`license`、`author` 等元信息
 - [ ] 核对第三方资源再分发许可：模型、WASM、字典、依赖
-- [ ] 为每个包编写 README
-- [ ] 编写快速开始文档
-- [ ] 编写 API 文档
-- [ ] 编写资源配置说明
-- [ ] 编写 Web 最小示例
+- [x] 为每个包编写 README
+- [x] 编写快速开始文档
+- [x] 编写 API 文档
+- [x] 编写资源配置说明
+- [x] 编写 Web 最小示例
 - [ ] 编写 RN 最小示例
-- [ ] 编写常见错误排查文档
-- [ ] 编写 CHANGELOG
+- [x] 编写常见错误排查文档
+- [x] 编写 CHANGELOG
 
 ## 12. 发布前验收
 - [ ] 执行 workspace 全量构建

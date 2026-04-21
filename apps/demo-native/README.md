@@ -1,6 +1,11 @@
-# @lf-ocr/demo-native
+# @fm7077/demo-native
 
-React Native demo app skeleton for `@lf-ocr/sdk-react-native`.
+React Native demo app skeleton for `@fm7077/lucaiocr-rn`.
+
+## Acknowledgement
+
+This demo is built around the React Native adaptation of the offline OCR workflow
+inspired by [`ftcvictory/local-OCR`](https://github.com/ftcvictory/local-OCR).
 
 ## Included
 

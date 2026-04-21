@@ -8,6 +8,8 @@ export function createEngineDocument(runtimeAssets) {
   const config = JSON.stringify(runtimeAssets);
   const ortUrl = escapeHtmlAttribute(runtimeAssets.scripts.ort);
   const openCvUrl = escapeHtmlAttribute(runtimeAssets.scripts.openCv);
+  const engineSource = "luciaocr-rn-engine";
+  const sdkSource = "luciaocr-rn-sdk";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -17,7 +19,7 @@ export function createEngineDocument(runtimeAssets) {
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <title>lf-OCR React Native Engine</title>
+    <title>luciaocr React Native Engine</title>
     <script>
       window.__LF_OCR_RUNTIME_CONFIG__ = ${config};
     </script>
@@ -51,7 +53,7 @@ export function createEngineDocument(runtimeAssets) {
     </script>
 
     <script>
-      const ENGINE_SOURCE = "lf-ocr-rn-engine";
+      const ENGINE_SOURCE = "${engineSource}";
       const runtimeConfig = window.__LF_OCR_RUNTIME_CONFIG__;
       const canvas = document.getElementById("canvas");
       const ctx = canvas.getContext("2d");
@@ -235,7 +237,7 @@ export function createEngineDocument(runtimeAssets) {
       }
 
       window.__lfOcrReceiveFromHost = function receiveFromHost(message) {
-        if (!message || message.source !== "lf-ocr-rn-sdk") {
+        if (!message || message.source !== "${sdkSource}") {
           return;
         }
 

@@ -1,7 +1,7 @@
 /**
  * 通用文字识别模板
  *
- * @author lf-OCR
+ * @author luciaocr
  * @version 1.0.0
  */
 
@@ -22,6 +22,7 @@ export function parseGeneral(text, options = {}) {
   } = options;
 
   const result = {
+    valid: true,
     rawText: text,
     cleanText: "",
     lines: [],

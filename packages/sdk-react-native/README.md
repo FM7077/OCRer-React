@@ -1,6 +1,12 @@
-# @lf-ocr/sdk-react-native
+# @fm7077/lucaiocr-rn
 
-React Native runtime package for `lf-OCR`.
+React Native runtime package for `luciaocr`.
+
+## Acknowledgement
+
+This package is part of the React-oriented refactor of
+[`ftcvictory/local-OCR`](https://github.com/ftcvictory/local-OCR),
+with the React Native bridge and packaging adapted on top of that offline OCR foundation.
 
 ## What it provides
 
@@ -30,7 +36,7 @@ See `apps/demo-native/metro.config.cjs` for the expected setup.
 
 ```jsx
 import React from "react";
-import { OCRWebView, createReactNativeOCR } from "@lf-ocr/sdk-react-native";
+import { OCRWebView, createReactNativeOCR } from "@fm7077/lucaiocr-rn";
 
 const ocr = createReactNativeOCR();
 

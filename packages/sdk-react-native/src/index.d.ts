@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import type {
   OCRResult,
   OCRTemplate,
-} from "@lf-ocr/sdk-core";
+} from "@fm7077/luciaocr-core";
 
 export interface ReactNativeImageSource {
   uri?: string;

@@ -14,7 +14,7 @@ import { launchImageLibrary } from "react-native-image-picker";
 import {
   OCRWebView,
   createReactNativeOCR,
-} from "@lf-ocr/sdk-react-native";
+} from "@fm7077/lucaiocr-rn";
 
 const templates = [
   { value: "general", label: "General" },
@@ -131,7 +131,7 @@ export default function App() {
       />
 
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.title}>lf-OCR Demo Native</Text>
+        <Text style={styles.title}>luciaocr Demo Native</Text>
         <Text style={styles.subtitle}>
           Hidden WebView bridge with bundled OCR runtime assets
         </Text>

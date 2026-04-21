@@ -1,429 +1,278 @@
-# lf-OCR 离线识别插件
+# luciaocr
 
-> 基于 **PaddleOCR** 的纯离线 OCR 识别插件，无需联网，隐私安全
+> 基于 PaddleOCR 的离线 OCR monorepo，当前以 React Web SDK 为主，提供结构化证件识别与纯文本解析能力
 
-## ✨ 特性
+## 致敬来源
 
-- 🚀 **高性能** - 基于 PaddleOCR，识别速度快、准确率高
-- 🔒 **纯离线** - 所有资源本地化，无需网络即可使用
-- 🎯 **中文优化** - 专为中文场景优化，识别效果出色
-- 📱 **多平台** - 支持 H5、App (Android/iOS)
-- 🪪 **证件识别** - 内置身份证、银行卡、驾驶证模板
-- ✅ **智能验证** - 自动验证证件有效性，返回详细验证信息
-- 🔄 **自动识别** - 智能判断证件正反面，无需手动指定
-- 🔧 **易于扩展** - 支持自定义模型和识别模板
+本仓库的离线 OCR 方案、运行时资源组织思路与早期实现演进，致敬来源项目
+[`ftcvictory/local-OCR`](https://github.com/ftcvictory/local-OCR)。
 
----
+## 特性
 
-## 📦 安装
+- 纯前端离线 OCR，无需联网
+- 内置 PaddleOCR Web 运行时资源：`onnx`、`wasm`、字典、引擎脚本
+- 支持 `general`、`idCard`、`bankCard`、`driverLicense`
+- 返回结构化结果，包含 `valid`、`isExpired`、`side/page` 等关键字段
+- 提供可单独复用的解析核心包和浏览器 SDK
+- 自带 React Web demo 用于验证资源加载、初始化、识别和结果展示
 
-### uni_modules 方式（推荐）
+## 当前状态
 
-1. 在 HBuilder 插件市场搜索 `lf-OCR`
-2. 点击导入到项目
+| 模块 | 状态 | 说明 |
+| --- | --- | --- |
+| `@fm7077/luciaocr-r` | 已验证 | React Web / 浏览器侧已完成构建、类型检查、测试和 demo 验证 |
+| `@fm7077/luciaocr-core` | 已验证 | 纯解析逻辑已拆分并覆盖基础单元测试与回归夹具 |
+| `@fm7077/lucaiocr-rn` / `demo-native` | 未实机验证 | 代码仍保留，但 React Native 目前**未经 Android/iOS 实机测试** |
 
-### 手动安装
+## 仓库结构
 
-将 `uni_modules/lf-OCR` 复制到项目的 `uni_modules` 目录
+```text
+.
+├── apps
+│   ├── demo-web
+│   └── demo-native
+├── packages
+│   ├── sdk-core
+│   ├── sdk-web
+│   └── sdk-react-native
+└── scripts
+```
 
----
+### 包说明
 
-## 📱 平台兼容性
+- `packages/sdk-core`
+  纯逻辑层，提供模板解析、校验器、格式化工具和统一错误模型
+- `packages/sdk-web`
+  浏览器 OCR SDK，对外发布为 `@fm7077/luciaocr-r`
+- `packages/sdk-react-native`
+  React Native 适配层，当前保留源码，但未经实机验证
+- `apps/demo-web`
+  React + Vite demo，用于验证 `@fm7077/luciaocr-r`
+- `apps/demo-native`
+  React Native demo 骨架，当前仅保留源码结构
 
-| 平台          | 支持 | 说明               |
-| ------------- | ---- | ------------------ |
-| H5            | ✅   | 完全支持           |
-| App (Android) | ✅   | 通过 web-view      |
-| App (iOS)     | ✅   | 通过 web-view      |
-| 微信小程序    | ❌   | 不支持 WebAssembly |
-| 其他小程序    | ❌   | 不支持 WebAssembly |
+## 平台支持
 
----
+| 平台 | 支持情况 | 说明 |
+| --- | --- | --- |
+| React Web / Browser | ✅ | 已验证 |
+| React Native Android | ⚠️ | 代码存在，但**未经实机测试** |
+| React Native iOS | ⚠️ | 代码存在，但**未经实机测试** |
+| uni-app / 小程序 | ❌ | 旧实现已从当前源码主线移除 |
 
-## 🎮 使用方式
+## 安装
 
-### 方式一：使用 SDK（推荐）
+如果你只需要 Web SDK：
 
-```javascript
-import lfOCR from "@/uni_modules/lf-OCR/index.js";
+```bash
+npm install @fm7077/luciaocr-r
+```
 
-// 初始化
-await lfOCR.init({
-  onProgress: (msg) => console.log("加载进度:", msg),
+如果你在本仓库里开发：
+
+```bash
+npm install --legacy-peer-deps
+```
+
+说明：
+- 这里使用 `--legacy-peer-deps`，是为了绕过当前仓库中 React Native 依赖的 peer conflict
+- React Web 相关内容已经可用，不依赖 RN 路径
+
+## Web 使用方式
+
+### 方式一：直接使用默认 SDK 方法
+
+```js
+import { initOCR, recognize, destroyOCR } from "@fm7077/luciaocr-r";
+
+await initOCR({
+  onProgress(message) {
+    console.log("初始化进度:", message);
+  },
 });
 
-// 识别图片
-const result = await lfOCR.recognize(imagePath, "idCard");
-console.log("识别结果:", result);
+const file = document.querySelector("input[type=file]").files[0];
+const result = await recognize(file, "idCard");
+
+console.log(result);
+
+destroyOCR();
 ```
 
-### 方式二：使用组件
+### 方式二：创建独立实例
 
-```vue
-<template>
-  <view class="page">
-    <lf-ocr @result="onResult" @error="onError" />
-  </view>
-</template>
+```js
+import { createWebOCR } from "@fm7077/luciaocr-r";
 
-<script>
-export default {
-  methods: {
-    onResult(data) {
-      console.log("识别结果:", data.text);
-      console.log("解析数据:", data.parsedData);
-      console.log("是否有效:", data.parsedData.valid);
-    },
-    onError(err) {
-      console.error("识别失败:", err);
-    },
-  },
-};
-</script>
+const ocr = createWebOCR({
+  assetBaseUrl: "/ocr-runtime/",
+});
+
+await ocr.init();
+
+const result = await ocr.recognize(
+  "https://example.com/sample-id-card.jpg",
+  "idCard"
+);
+
+console.log(result);
+
+ocr.destroy();
 ```
 
-### 方式三：使用 web-view
+### 方式三：使用默认导出实例
 
-```vue
-<template>
-  <web-view
-    src="/uni_modules/lf-OCR/hybrid/html/ocr.html"
-    @message="onMessage"
-  />
-</template>
+```js
+import ocr from "@fm7077/luciaocr-r";
 
-<script>
-export default {
-  methods: {
-    onMessage(event) {
-      const data = event.detail.data[0];
-      if (data.type === "OCR_RESULT") {
-        console.log("识别结果:", data.data);
-      }
-    },
-  },
-};
-</script>
+await ocr.init();
+const result = await ocr.recognize("data:image/png;base64,...", "general");
+console.log(result);
+ocr.destroy();
 ```
 
----
+## 公开 API
 
-## 🔧 API 文档
+### 浏览器 SDK
 
-### SDK 方法
+`@fm7077/luciaocr-r` 当前对外暴露：
 
-```javascript
-import lfOCR from "@/uni_modules/lf-OCR/index.js";
+- `initOCR(options?)`
+- `recognize(input, template?, options?)`
+- `destroyOCR()`
+- `getVersion()`
+- `isInitialized()`
+- `createWebOCR(options?)`
+- `runtimeAssets`
 
-// 初始化引擎
-await lfOCR.init(options);
+支持模板：
 
-// 识别图片
-// template: "general" | "idCard" | "bankCard" | "driverLicense"
-const result = await lfOCR.recognize(imagePath, template);
-
-// 检查引擎状态
-const isReady = lfOCR.isReady();
-
-// 销毁引擎
-lfOCR.destroy();
+```js
+"general" | "idCard" | "bankCard" | "driverLicense"
 ```
 
-### 模板解析器
+### 解析核心
 
-```javascript
-import {
-  // 身份证
-  parseIdCard,
-  parseIdCardFront,
-  parseIdCardBack,
-  detectIdCardSide,
-  // 银行卡
-  parseBankCard,
-  // 驾驶证
-  parseDriverLicense,
-  // 通用
-  parseGeneral,
-} from "@/uni_modules/lf-OCR/index.js";
-```
+`@fm7077/luciaocr-core` 当前对外提供：
 
-### 校验工具
+- `parseGeneral`
+- `parseIdCard`
+- `parseBankCard`
+- `parseDriverLicenseAuto`
+- 校验器：`validateIdCard`、`validateBankCard`、`validatePhone` 等
+- 格式化工具：`formatDate`、`formatBankCard`、`formatDuration` 等
+- 错误模型：`OCRError`
 
-```javascript
-import {
-  validateIdCard,
-  validateBankCard,
-  validateDriverLicenseNumber,
-  validatePhone,
-  validateEmail,
-  validateLicenseClass,
-} from "@/uni_modules/lf-OCR/index.js";
-```
+## 返回结果示例
 
-### 格式化工具
+### 身份证
 
-```javascript
-import {
-  formatDate,
-  formatAmount,
-  formatPhone,
-  formatBankCard,
-  formatDuration,
-} from "@/uni_modules/lf-OCR/index.js";
-```
-
----
-
-## 📋 返回数据格式
-
-### 身份证正面
-
-```javascript
+```js
 {
-  name: "张三",
-  gender: "男",
-  ethnicity: "汉族",
-  birthDate: "1990年01月01日",
-  address: "北京市朝阳区某某街道123号",
-  idNumber: "110101199001011234",
   valid: true,
   side: "front",
-  validationDetails: { ... }
-}
-```
-
-### 身份证背面
-
-```javascript
-{
-  authority: "北京市公安局朝阳分局",
-  validPeriod: {
-    start: "2015.01.01",
-    end: "2025.01.01"  // 或 "长期"
-  },
-  valid: true,
-  isExpired: false,
-  side: "back"
+  name: "张三",
+  gender: "男",
+  birthDate: "1990年01月01日",
+  address: "北京市朝阳区某某街道123号",
+  idNumber: "110101199001011234"
 }
 ```
 
 ### 银行卡
 
-```javascript
+```js
 {
-  cardNumber: "6222021234567890123",
-  cardNumberFormatted: "6222 0212 3456 7890 123",
-  bankName: "中国工商银行",
-  cardType: "借记卡",
-  expiryDate: "12/25",
   valid: true,
+  cardNumber: "6228480402564890018",
+  bankName: "中国农业银行",
+  cardType: "借记卡",
+  expiryDate: "12/99",
   isExpired: false
 }
 ```
 
 ### 驾驶证
 
-```javascript
+```js
 {
-  licenseNumber: "123456789012345678",
+  valid: true,
+  page: "main",
   name: "张三",
-  gender: "男",
-  nationality: "中国",
-  address: "北京市朝阳区某某街道123号",
-  birthDate: "1990-01-01",
-  firstIssueDate: "2010-01-01",
   licenseClass: "C1",
   licenseClassDesc: "小型汽车",
   validPeriod: {
-    start: "2020.01.01",
-    end: "2026.01.01"
-  },
-  valid: true,
-  page: "main"  // 或 "sub"
-}
-```
-
----
-
-## 💡 使用示例
-
-### 身份证识别
-
-```javascript
-import { parseIdCard, validateIdCard } from "@/uni_modules/lf-OCR/index.js";
-
-// 自动判断正反面
-const result = parseIdCard(ocrText);
-
-if (result.side === "front") {
-  console.log("姓名:", result.name);
-  console.log("身份证号:", result.idNumber);
-
-  // 验证身份证号
-  const validation = validateIdCard(result.idNumber);
-  if (validation.valid) {
-    console.log("年龄:", validation.info.age);
-    console.log("性别:", validation.info.gender);
-  }
-} else {
-  console.log("签发机关:", result.authority);
-  console.log("有效期:", result.validPeriod);
-}
-```
-
-### 银行卡识别
-
-```javascript
-import { parseBankCard } from "@/uni_modules/lf-OCR/index.js";
-
-const result = parseBankCard(ocrText);
-
-if (result.valid) {
-  console.log("卡号:", result.cardNumberFormatted);
-  console.log("银行:", result.bankName);
-  console.log("卡类型:", result.cardType);
-
-  if (result.isExpired) {
-    console.log("银行卡已过期");
+    start: "2020.05.06",
+    end: "2030.05.06"
   }
 }
 ```
 
-### 驾驶证识别
+## 错误码
 
-```javascript
-import { parseDriverLicense } from "@/uni_modules/lf-OCR/index.js";
+当前稳定错误码包括：
 
-const result = parseDriverLicense(ocrText);
+- `ASSET_LOAD_FAILED`
+- `ENGINE_INIT_FAILED`
+- `UNSUPPORTED_IMAGE_SOURCE`
+- `RECOGNIZE_TIMEOUT`
+- `BRIDGE_ERROR`
+- `PARSE_ERROR`
 
-if (result.valid) {
-  console.log("姓名:", result.name);
-  console.log("准驾车型:", result.licenseClass, result.licenseClassDesc);
-  console.log("有效期:", result.validPeriod);
-}
+## 本地开发
+
+### 运行 demo-web
+
+```bash
+cd apps/demo-web
+npm run dev -- --host 127.0.0.1 --port 5174
 ```
 
----
+默认本地访问地址：
 
-## 🔧 扩展开发
-
-### 更换 OCR 模型
-
-插件使用 PaddleOCR 的 ONNX 模型，可以更换为其他兼容模型：
-
-```
-hybrid/html/models/
-├── ppocr_det.onnx      # 文字检测模型
-├── ppocr_rec.onnx      # 文字识别模型
-└── ppocr_keys_v1.txt   # 字典文件
+```text
+http://127.0.0.1:5174/
 ```
 
-**更换步骤：**
+### 工作区脚本
 
-1. 准备 ONNX 格式的检测模型和识别模型
-2. 替换 `hybrid/html/models/` 目录下的对应文件
-3. 如使用不同字典，同时替换 `ppocr_keys_v1.txt`
+在仓库根目录可用：
 
-### 新增识别模板
-
-在 `js_sdk/templates/` 目录下创建新模板：
-
-```javascript
-// js_sdk/templates/passport.js
-export function parsePassport(text, lines = []) {
-  const result = {
-    name: "",
-    passportNumber: "",
-    nationality: "",
-    birthDate: "",
-    expiryDate: "",
-    valid: false,
-  };
-
-  // 实现字段提取逻辑
-  // ...
-
-  return result;
-}
+```bash
+npm run build
+npm run test
+npm run typecheck
+npm run release:check
 ```
 
-**然后在入口文件中导出：**
+## 测试覆盖
 
-```javascript
-// index.js
-export { parsePassport } from "./js_sdk/templates/passport.js";
-```
+当前已经覆盖的内容包括：
 
-### 添加新的校验规则
+- `sdk-core` 单元测试
+- 身份证正反面解析
+- 银行卡解析与有效期
+- 驾驶证主页解析
+- 通用文本中的电话、邮箱、日期提取
+- 每种模板 3 组文本回归样本：正常、模糊、错误类型
+- `sdk-web` 初始化成功/失败
+- `sdk-web` 文件/Blob 输入识别成功
+- `sdk-web` 资源加载失败与识别超时错误路径
 
-在 `js_sdk/utils/validators.js` 中添加：
+尚未完成的重点：
 
-```javascript
-export function validatePassportNumber(passportNumber) {
-  const result = {
-    valid: false,
-    message: "",
-  };
+- React Native 实机验证
+- Web / RN 同样本字段一致性验证
+- 发布前 tarball 回装验证与文档完善
 
-  // 实现校验逻辑
-  if (/^[A-Z]\d{8}$/.test(passportNumber)) {
-    result.valid = true;
-    result.message = "护照号码格式正确";
-  } else {
-    result.message = "护照号码格式不正确";
-  }
+## 文档入口
 
-  return result;
-}
-```
+- Web SDK 说明：[packages/sdk-web/README.md](./packages/sdk-web/README.md)
+- Web demo 说明：[apps/demo-web/README.md](./apps/demo-web/README.md)
+- 项目决策：[DECISIONS.md](./DECISIONS.md)
+- 规划草案：[PLAN.md](./PLAN.md)
+- 当前待办：[TODO.md](./TODO.md)
 
----
+## License
 
-## ⚠️ 注意事项
-
-1. **纯离线运行** - 所有模型和依赖已本地化，无需网络即可使用
-2. **图片质量** - 清晰的图片识别效果更好，建议分辨率 ≥ 720p
-3. **证件验证** - 插件会验证证件格式和有效性，但重要场景请结合后端验证
-4. **隐私保护** - 所有识别在本地完成，不会上传任何数据到服务器
-5. **资源大小** - 插件包含 OCR 模型文件，整体约 35MB
-
----
-
-## 🔍 常见问题
-
-### 识别准确率如何提高？
-
-- 确保证件图片清晰、光线充足
-- 避免反光、阴影
-- 证件尽量占满取景框
-- 保持证件水平，避免倾斜
-
-### 如何判断证件是否有效？
-
-```javascript
-const result = parseIdCard(ocrText);
-if (result.valid) {
-  console.log("有效证件");
-} else {
-  console.log("验证详情:", result.validationDetails);
-}
-```
-
-### 支持的证件类型
-
-- ✅ 身份证（正反面）
-- ✅ 银行卡
-- ✅ 驾驶证（主页、副页）
-- ✅ 通用文字识别
-
-### 如何添加新证件类型？
-
-参考「扩展开发」章节，在 `js_sdk/templates/` 目录下创建新模板文件。
-
----
-
-## 📄 开源协议
-
-MIT License
-
----
+[MIT](./LICENSE)

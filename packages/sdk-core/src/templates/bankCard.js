@@ -1,7 +1,7 @@
 /**
  * 银行卡识别模板
  *
- * @author lf-OCR
+ * @author luciaocr
  * @version 1.0.0
  * @description 根据规范更新的校验规则
  */

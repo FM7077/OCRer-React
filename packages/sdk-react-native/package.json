@@ -1,5 +1,5 @@
 {
-  "name": "@lf-ocr/sdk-react-native",
+  "name": "@fm7077/lucaiocr-rn",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -25,7 +25,7 @@
     "typecheck": "echo sdk-react-native typecheck placeholder"
   },
   "dependencies": {
-    "@lf-ocr/sdk-core": "file:../sdk-core"
+    "@fm7077/luciaocr-core": "file:../sdk-core"
   },
   "peerDependencies": {
     "react": ">=18",

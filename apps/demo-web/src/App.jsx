@@ -4,7 +4,7 @@ import {
   initOCR,
   isInitialized,
   recognize,
-} from "@lf-ocr/sdk-web";
+} from "@fm7077/luciaocr-r";
 
 const templates = [
   { value: "general", label: "通用文本" },
@@ -118,10 +118,10 @@ export default function App() {
   return (
     <main className="page-shell">
       <section className="hero-card">
-        <p className="eyebrow">lf-OCR Demo Web</p>
+        <p className="eyebrow">luciaocr Demo Web</p>
         <h1>离线 OCR Web 验证台</h1>
         <p className="hero-copy">
-          用这页直接验证 `sdk-web` 的资源加载、引擎初始化、模板识别和结构化结果。
+          用这页直接验证 `@fm7077/luciaocr-r` 的资源加载、引擎初始化、模板识别和结构化结果。
         </p>
         <div className={`status-pill status-${status}`}>
           {statusText} {isInitialized() ? "· Ready" : ""}

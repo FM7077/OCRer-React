@@ -1,7 +1,7 @@
 /**
  * 格式化工具函数
  *
- * @author lf-OCR
+ * @author luciaocr
  * @version 1.0.0
  */
 

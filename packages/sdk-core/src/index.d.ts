@@ -96,6 +96,27 @@ export declare class OCRError extends Error {
   constructor(code: OCRErrorCode, message: string, details?: unknown);
 }
 
+export interface ValidationResult<TInfo = unknown> {
+  valid: boolean;
+  message: string;
+  info?: TInfo | null;
+}
+
+export interface ExpiryValidationResult<TInfo = unknown>
+  extends ValidationResult<TInfo> {
+  isExpired: boolean;
+  isLongTerm?: boolean;
+  daysUntilExpiry?: number;
+}
+
+export interface CarrierValidationResult extends ValidationResult {
+  carrier: string;
+}
+
+export interface LicenseClassValidationResult extends ValidationResult {
+  description: string;
+}
+
 export function parseGeneral(text: string, options?: Record<string, unknown>): GeneralTextResult;
 export function parseIdCard(text: string, lines?: string[]): IdCardResult;
 export function parseIdCardFront(text: string, lines?: string[]): IdCardResult;
@@ -124,20 +145,36 @@ export function extractKeywords(text: string, topN?: number): Array<{ word: stri
 export function summarize(text: string, maxLength?: number): string;
 
 export function isValidDate(year: number, month: number, day: number): boolean;
-export function validateIdCard(idNumber: string): Record<string, unknown>;
-export function formatIdCard(idNumber: string, maskChar?: string): Record<string, unknown> | null;
-export function validateIdCardValidPeriod(startDate: string, endDate: string): Record<string, unknown>;
-export function validateBankCard(cardNumber: string): Record<string, unknown>;
-export function validateBankCardExpiry(expiry: string): Record<string, unknown>;
+export function validateIdCard(idNumber: string): ValidationResult<{
+  region: string;
+  birthDate: string;
+  gender: string;
+  age: number;
+}>;
+export function formatIdCard(idNumber: string, maskChar?: string): {
+  full: string;
+  masked: string;
+  birthOnly: string;
+} | null;
+export function validateIdCardValidPeriod(startDate: string, endDate: string): ExpiryValidationResult;
+export function validateBankCard(cardNumber: string): ValidationResult<{
+  length: number;
+  bin: string;
+}>;
+export function validateBankCardExpiry(expiry: string): ExpiryValidationResult;
 export function formatBankCard(cardNumber: string): string;
 export function maskBankCard(cardNumber: string, maskChar?: string): string;
-export function validateDriverLicenseNumber(licenseNumber: string): Record<string, unknown>;
-export function validateArchiveNumber(archiveNumber: string): Record<string, unknown>;
-export function validateLicenseClass(licenseClass: string): Record<string, unknown>;
-export function validateDriverLicenseValidPeriod(startDate: string, endDate: string): Record<string, unknown>;
-export function validatePhone(phone: string): Record<string, unknown>;
-export function validateEmail(email: string): Record<string, unknown>;
-export function validateLicensePlate(plateNumber: string): Record<string, unknown>;
+export function validateDriverLicenseNumber(licenseNumber: string): ValidationResult;
+export function validateArchiveNumber(archiveNumber: string): ValidationResult;
+export function validateLicenseClass(licenseClass: string): LicenseClassValidationResult;
+export function validateDriverLicenseValidPeriod(startDate: string, endDate: string): ExpiryValidationResult;
+export function validatePhone(phone: string): CarrierValidationResult;
+export function validateEmail(email: string): ValidationResult;
+export function validateLicensePlate(plateNumber: string): ValidationResult<{
+  province: string;
+  city: string;
+  type: string;
+}>;
 
 export function formatDate(date: Date | string | number, format?: string): string;
 export function formatAmount(amount: number | string, options?: Record<string, unknown>): string;

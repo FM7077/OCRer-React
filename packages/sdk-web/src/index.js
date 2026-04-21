@@ -4,37 +4,56 @@ import {
   parseDriverLicenseAuto,
   parseGeneral,
   parseIdCard,
-} from "@lf-ocr/sdk-core";
-import assetManifest from "./asset-manifest.json";
-import ortScriptUrl from "./runtime/ort.min.js?url";
-import openCvScriptUrl from "./runtime/opencv.js?url";
-import esearchOcrScriptUrl from "./runtime/esearch-ocr.js?url";
-import ortWasmThreadedUrl from "./runtime/ort-wasm-simd-threaded.wasm?url";
-import ortWasmThreadedModuleUrl from "./runtime/ort-wasm-simd-threaded.mjs?url";
-import ortWasmThreadedJsepUrl from "./runtime/ort-wasm-simd-threaded.jsep.wasm?url";
-import ortWasmThreadedJsepModuleUrl from "./runtime/ort-wasm-simd-threaded.jsep.mjs?url";
-import detModelUrl from "./runtime/models/ppocr_det.onnx?url";
-import recModelUrl from "./runtime/models/ppocr_rec.onnx?url";
-import dictUrl from "./runtime/models/ppocr_keys_v1.txt?url";
+} from "@fm7077/luciaocr-core";
 
 export const SDK_WEB_VERSION = "1.0.0";
 export const DEFAULT_TEMPLATE = "general";
+const WEB_ENGINE_SOURCE = "luciaocr-web-engine";
+const WEB_SDK_SOURCE = "luciaocr-web-sdk";
+const RUNTIME_ASSET_MANIFEST = {
+  engineHtml: "ocr.html",
+  scripts: ["ort.min.js", "opencv.js", "esearch-ocr.js"],
+  wasm: [
+    "ort-wasm-simd-threaded.wasm",
+    "ort-wasm-simd-threaded.mjs",
+    "ort-wasm-simd-threaded.jsep.wasm",
+    "ort-wasm-simd-threaded.jsep.mjs",
+  ],
+  models: [
+    "models/ppocr_det.onnx",
+    "models/ppocr_rec.onnx",
+    "models/ppocr_keys_v1.txt",
+  ],
+};
+
 const DEFAULT_RUNTIME_ASSETS = {
   scripts: {
-    ort: ortScriptUrl,
-    openCv: openCvScriptUrl,
-    esearchOcr: esearchOcrScriptUrl,
+    ort: new URL("./runtime/ort.min.js", import.meta.url).href,
+    openCv: new URL("./runtime/opencv.js", import.meta.url).href,
+    esearchOcr: new URL("./runtime/esearch-ocr.js", import.meta.url).href,
   },
   wasm: {
-    "ort-wasm-simd-threaded.wasm": ortWasmThreadedUrl,
-    "ort-wasm-simd-threaded.mjs": ortWasmThreadedModuleUrl,
-    "ort-wasm-simd-threaded.jsep.wasm": ortWasmThreadedJsepUrl,
-    "ort-wasm-simd-threaded.jsep.mjs": ortWasmThreadedJsepModuleUrl,
+    "ort-wasm-simd-threaded.wasm": new URL(
+      "./runtime/ort-wasm-simd-threaded.wasm",
+      import.meta.url
+    ).href,
+    "ort-wasm-simd-threaded.mjs": new URL(
+      "./runtime/ort-wasm-simd-threaded.mjs",
+      import.meta.url
+    ).href,
+    "ort-wasm-simd-threaded.jsep.wasm": new URL(
+      "./runtime/ort-wasm-simd-threaded.jsep.wasm",
+      import.meta.url
+    ).href,
+    "ort-wasm-simd-threaded.jsep.mjs": new URL(
+      "./runtime/ort-wasm-simd-threaded.jsep.mjs",
+      import.meta.url
+    ).href,
   },
   models: {
-    det: detModelUrl,
-    rec: recModelUrl,
-    dict: dictUrl,
+    det: new URL("./runtime/models/ppocr_det.onnx", import.meta.url).href,
+    rec: new URL("./runtime/models/ppocr_rec.onnx", import.meta.url).href,
+    dict: new URL("./runtime/models/ppocr_keys_v1.txt", import.meta.url).href,
   },
 };
 
@@ -83,7 +102,7 @@ function createEngineDocument(runtimeAssets) {
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <title>lf-OCR Web Engine</title>
+    <title>luciaocr Web Engine</title>
     <script>
       window.__LF_OCR_RUNTIME_CONFIG__ = ${config};
     </script>
@@ -119,8 +138,8 @@ function createEngineDocument(runtimeAssets) {
     </script>
 
     <script>
-      const ENGINE_SOURCE = "lf-ocr-web-engine";
-      const HOST_SOURCE = "lf-ocr-web-sdk";
+      const ENGINE_SOURCE = "${WEB_ENGINE_SOURCE}";
+      const HOST_SOURCE = "${WEB_SDK_SOURCE}";
       const runtimeConfig = window.__LF_OCR_RUNTIME_CONFIG__;
       const canvas = document.getElementById("canvas");
       const ctx = canvas.getContext("2d");
@@ -225,7 +244,7 @@ function createEngineDocument(runtimeAssets) {
           postToHost({ type: "OCR_READY" });
         } catch (error) {
           isInitializing = false;
-          console.error("[lf-OCR] Engine init failed", error);
+          console.error("[luciaocr] Engine init failed", error);
           postToHost({
             type: "OCR_ERROR",
             message: error && error.message ? error.message : "Engine init failed",
@@ -365,19 +384,19 @@ function createRuntimeAssets(assetBaseUrl, assetResolver) {
     scripts: {
       ort: resolveAssetUrl(
         "ort.min.js",
-        ortScriptUrl,
+        DEFAULT_RUNTIME_ASSETS.scripts.ort,
         normalizedBaseUrl,
         assetResolver
       ),
       openCv: resolveAssetUrl(
         "opencv.js",
-        openCvScriptUrl,
+        DEFAULT_RUNTIME_ASSETS.scripts.openCv,
         normalizedBaseUrl,
         assetResolver
       ),
       esearchOcr: resolveAssetUrl(
         "esearch-ocr.js",
-        esearchOcrScriptUrl,
+        DEFAULT_RUNTIME_ASSETS.scripts.esearchOcr,
         normalizedBaseUrl,
         assetResolver
       ),
@@ -385,25 +404,25 @@ function createRuntimeAssets(assetBaseUrl, assetResolver) {
     wasm: {
       "ort-wasm-simd-threaded.wasm": resolveAssetUrl(
         "ort-wasm-simd-threaded.wasm",
-        ortWasmThreadedUrl,
+        DEFAULT_RUNTIME_ASSETS.wasm["ort-wasm-simd-threaded.wasm"],
         normalizedBaseUrl,
         assetResolver
       ),
       "ort-wasm-simd-threaded.mjs": resolveAssetUrl(
         "ort-wasm-simd-threaded.mjs",
-        ortWasmThreadedModuleUrl,
+        DEFAULT_RUNTIME_ASSETS.wasm["ort-wasm-simd-threaded.mjs"],
         normalizedBaseUrl,
         assetResolver
       ),
       "ort-wasm-simd-threaded.jsep.wasm": resolveAssetUrl(
         "ort-wasm-simd-threaded.jsep.wasm",
-        ortWasmThreadedJsepUrl,
+        DEFAULT_RUNTIME_ASSETS.wasm["ort-wasm-simd-threaded.jsep.wasm"],
         normalizedBaseUrl,
         assetResolver
       ),
       "ort-wasm-simd-threaded.jsep.mjs": resolveAssetUrl(
         "ort-wasm-simd-threaded.jsep.mjs",
-        ortWasmThreadedJsepModuleUrl,
+        DEFAULT_RUNTIME_ASSETS.wasm["ort-wasm-simd-threaded.jsep.mjs"],
         normalizedBaseUrl,
         assetResolver
       ),
@@ -411,19 +430,19 @@ function createRuntimeAssets(assetBaseUrl, assetResolver) {
     models: {
       det: resolveAssetUrl(
         "models/ppocr_det.onnx",
-        detModelUrl,
+        DEFAULT_RUNTIME_ASSETS.models.det,
         normalizedBaseUrl,
         assetResolver
       ),
       rec: resolveAssetUrl(
         "models/ppocr_rec.onnx",
-        recModelUrl,
+        DEFAULT_RUNTIME_ASSETS.models.rec,
         normalizedBaseUrl,
         assetResolver
       ),
       dict: resolveAssetUrl(
         "models/ppocr_keys_v1.txt",
-        dictUrl,
+        DEFAULT_RUNTIME_ASSETS.models.dict,
         normalizedBaseUrl,
         assetResolver
       ),
@@ -436,7 +455,10 @@ function normalizeImageSource(input) {
     return Promise.resolve(input);
   }
 
-  if (input instanceof File || input instanceof Blob) {
+  const isFile = typeof File !== "undefined" && input instanceof File;
+  const isBlob = typeof Blob !== "undefined" && input instanceof Blob;
+
+  if (isFile || isBlob) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(String(reader.result || ""));
@@ -512,6 +534,13 @@ export class WebOCR {
   }
 
   createFrame() {
+    if (typeof document === "undefined") {
+      throw new OCRError(
+        "BRIDGE_ERROR",
+        "WebOCR requires a browser document to mount the hidden iframe"
+      );
+    }
+
     if (this.iframe) {
       return this.iframe;
     }
@@ -540,7 +569,7 @@ export class WebOCR {
 
     this.iframe.contentWindow.postMessage(
       {
-        source: "lf-ocr-web-sdk",
+        source: WEB_SDK_SOURCE,
         ...message,
       },
       "*"
@@ -548,6 +577,13 @@ export class WebOCR {
   }
 
   async init(options = {}) {
+    if (typeof window === "undefined" || typeof document === "undefined") {
+      throw new OCRError(
+        "BRIDGE_ERROR",
+        "WebOCR requires a browser window and document"
+      );
+    }
+
     if (this.isReady) {
       return;
     }
@@ -619,12 +655,16 @@ export class WebOCR {
     return this.initPromise;
   }
 
-  async recognize(input, template = DEFAULT_TEMPLATE) {
+  async recognize(input, template = DEFAULT_TEMPLATE, options = {}) {
     if (!this.isReady) {
       throw new OCRError(
         "ENGINE_INIT_FAILED",
         "OCR engine is not initialized. Call initOCR first."
       );
+    }
+
+    if (typeof options.recognizeTimeout === "number") {
+      this.recognizeTimeout = options.recognizeTimeout;
     }
 
     const imageSrc = await normalizeImageSource(input);
@@ -669,7 +709,7 @@ export class WebOCR {
     }
 
     const message = event.data;
-    if (!message || message.source !== "lf-ocr-web-engine") {
+    if (!message || message.source !== WEB_ENGINE_SOURCE) {
       return;
     }
 
@@ -732,7 +772,9 @@ export class WebOCR {
       this.iframe = null;
     }
 
-    window.removeEventListener("message", this.handleMessage);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("message", this.handleMessage);
+    }
     this.pendingRequests.clear();
     this.isReady = false;
     this.initPromise = null;
@@ -749,14 +791,10 @@ export class WebOCR {
 
 const defaultWebOCR = new WebOCR();
 
-export const runtimeAssets = assetManifest;
+export const runtimeAssets = RUNTIME_ASSET_MANIFEST;
 export const initOCR = (options) => defaultWebOCR.init(options);
-export const recognize = (input, template, options) => {
-  if (options && typeof options.recognizeTimeout === "number") {
-    defaultWebOCR.recognizeTimeout = options.recognizeTimeout;
-  }
-  return defaultWebOCR.recognize(input, template);
-};
+export const recognize = (input, template, options) =>
+  defaultWebOCR.recognize(input, template, options);
 export const destroyOCR = () => defaultWebOCR.destroy();
 export const getVersion = () => defaultWebOCR.getVersion();
 export const isInitialized = () => defaultWebOCR.isInitialized();

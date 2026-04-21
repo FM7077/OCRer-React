@@ -1,25 +1,31 @@
 {
-  "name": "lf-ocr-workspace",
+  "name": "luciaocr-workspace",
   "version": "1.0.0",
   "private": true,
-  "main": "main.js",
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
-    "clean": "npm run clean --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "release:check": "npm run build && npm run typecheck && npm run test"
+    "build": "node ./scripts/run-workspaces.mjs build",
+    "clean": "node ./scripts/run-workspaces.mjs clean",
+    "lint": "node ./scripts/run-workspaces.mjs lint",
+    "test": "node ./scripts/run-workspaces.mjs test",
+    "typecheck": "node ./scripts/run-workspaces.mjs typecheck",
+    "release:check": "node ./scripts/release-check.mjs"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "lf-OCR monorepo workspace",
+  "author": "FM7077",
+  "license": "MIT",
+  "description": "luciaocr workspace for the sdk-core, sdk-web, and demo-web packages.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FM7077/OCRer-React.git"
+  },
   "dependencies": {
     "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }

@@ -7,7 +7,7 @@ import {
   parseDriverLicenseAuto,
   parseGeneral,
   parseIdCard,
-} from "@lf-ocr/sdk-core";
+} from "@fm7077/luciaocr-core";
 import createEngineDocument from "./engineDocument.js";
 import {
   createRuntimeAssetResolver,
@@ -16,6 +16,8 @@ import {
 
 export const SDK_REACT_NATIVE_VERSION = "1.0.0";
 export const DEFAULT_TEMPLATE = "general";
+const RN_ENGINE_SOURCE = "luciaocr-rn-engine";
+const RN_SDK_SOURCE = "luciaocr-rn-sdk";
 
 function parseTemplateResult(template, payload) {
   const lines = payload.lines || [];
@@ -122,7 +124,7 @@ export class ReactNativeOCR {
     }
 
     const payload = JSON.stringify({
-      source: "lf-ocr-rn-sdk",
+      source: RN_SDK_SOURCE,
       ...message,
     });
 
@@ -245,7 +247,7 @@ export class ReactNativeOCR {
       }
     }
 
-    if (!message || message.source !== "lf-ocr-rn-engine") {
+    if (!message || message.source !== RN_ENGINE_SOURCE) {
       return;
     }
 

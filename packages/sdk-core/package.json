@@ -1,27 +1,44 @@
 {
-  "name": "@lf-ocr/sdk-core",
+  "name": "@fm7077/luciaocr-core",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
   "type": "module",
-  "main": "./src/index.js",
-  "module": "./src/index.js",
-  "types": "./src/index.d.ts",
+  "description": "Shared OCR parsers, validators, formatters, and error models for luciaocr.",
+  "license": "MIT",
+  "author": "樊天成",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FM7077/OCRer-React.git",
+    "directory": "packages/sdk-core"
+  },
+  "homepage": "https://github.com/FM7077/OCRer-React/tree/main/packages/sdk-core",
+  "bugs": {
+    "url": "https://github.com/FM7077/OCRer-React/issues"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/index.d.ts",
-      "import": "./src/index.js",
-      "default": "./src/index.js"
-    }
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
-    "src"
+    "dist",
+    "README.md"
   ],
   "sideEffects": false,
   "scripts": {
-    "build": "echo sdk-core build placeholder",
-    "clean": "echo sdk-core clean placeholder",
+    "build": "node ../../scripts/build-sdk-core.mjs",
+    "clean": "node ../../scripts/clean-package.mjs dist",
     "lint": "echo sdk-core lint placeholder",
-    "test": "echo sdk-core test placeholder",
-    "typecheck": "echo sdk-core typecheck placeholder"
+    "test": "node --test test/*.test.js",
+    "typecheck": "npm run build --silent && tsc -p tsconfig.typecheck.json --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

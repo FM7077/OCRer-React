@@ -7,7 +7,7 @@ Date: 2026-04-21
 ### Package naming and release order
 
 - npm scope is frozen as `@lf-ocr`
-- package names are frozen as `@lf-ocr/sdk-core`, `@lf-ocr/sdk-web`, and `@lf-ocr/sdk-react-native`
+- package names are frozen as `@fm7077/luciaocr-core`, `@fm7077/luciaocr-r`, and `@fm7077/lucaiocr-rn`
 - initial release order is frozen as `sdk-core` first, then `sdk-web`, then `sdk-react-native`
 
 ### Workspace structure

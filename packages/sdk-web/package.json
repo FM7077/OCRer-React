@@ -1,0 +1,30 @@
+{
+  "name": "@lf-ocr/sdk-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "echo sdk-web build placeholder",
+    "clean": "echo sdk-web clean placeholder",
+    "lint": "echo sdk-web lint placeholder",
+    "test": "echo sdk-web test placeholder",
+    "typecheck": "echo sdk-web typecheck placeholder"
+  },
+  "dependencies": {
+    "@lf-ocr/sdk-core": "file:../sdk-core"
+  }
+}

@@ -1,14 +1,24 @@
 {
-  "name": "uni-plugin",
+  "name": "lf-ocr-workspace",
   "version": "1.0.0",
+  "private": true,
   "main": "main.js",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npm run build --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "release:check": "npm run build && npm run typecheck && npm run test"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "lf-OCR monorepo workspace",
   "dependencies": {
     "tesseract.js": "^7.0.0"
   }

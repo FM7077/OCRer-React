@@ -1,93 +1,93 @@
 # TODO
 
 ## 0. 项目决策冻结
-- [ ] 确认 npm scope、包名与发布顺序
-- [ ] 确认 workspace 目录结构：`packages/sdk-core`、`packages/sdk-web`、`packages/sdk-react-native`、`apps/demo-web`、`apps/demo-native`
-- [ ] 确认资源分发路线：`sdk-web`/`sdk-react-native` 各自带资源，或新增独立 `ocr-assets` 包
-- [ ] 确认首期发布范围：只发 `sdk-core` + `sdk-web`，还是同步准备 `sdk-react-native`
-- [ ] 冻结对外最小 API：`initOCR`、`recognize`、`destroyOCR`、`getVersion`、`isInitialized`
-- [ ] 冻结模板类型与结果字段命名，避免后续 breaking change
+- [x] 确认 npm scope、包名与发布顺序
+- [x] 确认 workspace 目录结构：`packages/sdk-core`、`packages/sdk-web`、`packages/sdk-react-native`、`apps/demo-web`、`apps/demo-native`
+- [x] 确认资源分发路线：`sdk-web`/`sdk-react-native` 各自带资源，或新增独立 `ocr-assets` 包
+- [x] 确认首期发布范围：只发 `sdk-core` + `sdk-web`，还是同步准备 `sdk-react-native`
+- [x] 冻结对外最小 API：`initOCR`、`recognize`、`destroyOCR`、`getVersion`、`isInitialized`
+- [x] 冻结模板类型与结果字段命名，避免后续 breaking change
 
 ## 1. 仓库工程化改造
-- [ ] 将当前单包仓库改为 workspace/monorepo
-- [ ] 新建 `packages/sdk-core`
-- [ ] 新建 `packages/sdk-web`
-- [ ] 新建 `packages/sdk-react-native`
-- [ ] 新建 `apps/demo-web`
-- [ ] 新建 `apps/demo-native`
-- [ ] 整理根目录脚本：`build`、`clean`、`lint`、`test`、`typecheck`、`release:check`
-- [ ] 统一 TypeScript、Lint、测试、构建配置
-- [ ] 清理当前 `uni-app` 工程与新 workspace 的边界，避免旧目录影响新包构建
+- [x] 将当前单包仓库改为 workspace/monorepo
+- [x] 新建 `packages/sdk-core`
+- [x] 新建 `packages/sdk-web`
+- [x] 新建 `packages/sdk-react-native`
+- [x] 新建 `apps/demo-web`
+- [x] 新建 `apps/demo-native`
+- [x] 整理根目录脚本：`build`、`clean`、`lint`、`test`、`typecheck`、`release:check`
+- [x] 统一 TypeScript、Lint、测试、构建配置
+- [x] 清理当前 `uni-app` 工程与新 workspace 的边界，避免旧目录影响新包构建
 
 ## 2. sdk-core 抽离
-- [ ] 梳理 `uni_modules/lf-OCR/js_sdk/templates/*.js` 中可直接迁移的纯逻辑
-- [ ] 梳理 `uni_modules/lf-OCR/js_sdk/utils/*.js` 中可直接迁移的纯逻辑
-- [ ] 抽离 `general` 模板解析逻辑
-- [ ] 抽离 `idCard` 模板解析逻辑
-- [ ] 抽离 `bankCard` 模板解析逻辑
-- [ ] 抽离 `driverLicense` 模板解析逻辑
-- [ ] 抽离校验器与格式化工具
-- [ ] 移除 `sdk-core` 中对 `uni`、DOM、WebView、RN 模块的依赖
-- [ ] 定义统一结果类型：`OCRResultBase`、`IdCardResult`、`BankCardResult`、`DriverLicenseResult`、`GeneralTextResult`
-- [ ] 定义统一错误类型：`OCRError`
-- [ ] 导出稳定入口，禁止依赖内部深层路径
-- [ ] 为解析器与工具函数补类型声明
+- [x] 梳理 `uni_modules/lf-OCR/js_sdk/templates/*.js` 中可直接迁移的纯逻辑
+- [x] 梳理 `uni_modules/lf-OCR/js_sdk/utils/*.js` 中可直接迁移的纯逻辑
+- [x] 抽离 `general` 模板解析逻辑
+- [x] 抽离 `idCard` 模板解析逻辑
+- [x] 抽离 `bankCard` 模板解析逻辑
+- [x] 抽离 `driverLicense` 模板解析逻辑
+- [x] 抽离校验器与格式化工具
+- [x] 移除 `sdk-core` 中对 `uni`、DOM、WebView、RN 模块的依赖
+- [x] 定义统一结果类型：`OCRResultBase`、`IdCardResult`、`BankCardResult`、`DriverLicenseResult`、`GeneralTextResult`
+- [x] 定义统一错误类型：`OCRError`
+- [x] 导出稳定入口，禁止依赖内部深层路径
+- [x] 为解析器与工具函数补类型声明
 
 ## 3. OCR 运行时资源整理
-- [ ] 盘点现有 OCR 资源：`onnx`、`wasm`、`txt`、`ocr.html`、配套脚本
-- [ ] 确认哪些资源可直接复用，哪些需要改造
-- [ ] 确定构建后资源目录结构
-- [ ] 设计资源定位方式：`assetBaseUrl` / `assetResolver` / 固定相对路径
-- [ ] 设计模型、字典、wasm 路径配置结构
-- [ ] 确认 `npm pack` 后资源会被带入 tarball
-- [ ] 避免继续写死 `uni_modules/lf-OCR/hybrid/html` 路径
+- [x] 盘点现有 OCR 资源：`onnx`、`wasm`、`txt`、`ocr.html`、配套脚本
+- [x] 确认哪些资源可直接复用，哪些需要改造
+- [x] 确定构建后资源目录结构
+- [x] 设计资源定位方式：`assetBaseUrl` / `assetResolver` / 固定相对路径
+- [x] 设计模型、字典、wasm 路径配置结构
+- [x] 确认 `npm pack` 后资源会被带入 tarball
+- [x] 避免继续写死 `uni_modules/lf-OCR/hybrid/html` 路径
 
 ## 4. sdk-web 实现
-- [ ] 评估现有 `ocr.html` 是否可改造为模块化引擎
-- [ ] 若不能模块化，设计 iframe + `postMessage` 方案
-- [ ] 实现 Web 侧 `initOCR`
-- [ ] 实现 Web 侧 `recognize`
-- [ ] 实现 Web 侧 `destroyOCR`
-- [ ] 实现初始化进度回调
-- [ ] 实现错误码映射：资源加载失败、初始化失败、识别超时等
-- [ ] 实现图片输入适配：文件对象、URL、base64 等
-- [ ] 对接 `sdk-core` 解析结果
-- [ ] 输出浏览器环境稳定入口与类型声明
+- [x] 评估现有 `ocr.html` 是否可改造为模块化引擎
+- [x] 若不能模块化，设计 iframe + `postMessage` 方案
+- [x] 实现 Web 侧 `initOCR`
+- [x] 实现 Web 侧 `recognize`
+- [x] 实现 Web 侧 `destroyOCR`
+- [x] 实现初始化进度回调
+- [x] 实现错误码映射：资源加载失败、初始化失败、识别超时等
+- [x] 实现图片输入适配：文件对象、URL、base64 等
+- [x] 对接 `sdk-core` 解析结果
+- [x] 输出浏览器环境稳定入口与类型声明
 - [ ] 视需要补充 React 封装层：`OCRProvider` / `useOCR`
 
 ## 5. demo-web 实现
-- [ ] 使用 React + Vite 初始化 demo-web
-- [ ] 实现模板切换 UI
-- [ ] 实现本地图片选择
-- [ ] 实现 OCR 初始化状态展示
-- [ ] 实现识别中加载态
-- [ ] 实现结构化结果展示
-- [ ] 实现复制结果
-- [ ] 使用 demo-web 验证 `sdk-web` 的资源加载和对外 API
+- [x] 使用 React + Vite 初始化 demo-web
+- [x] 实现模板切换 UI
+- [x] 实现本地图片选择
+- [x] 实现 OCR 初始化状态展示
+- [x] 实现识别中加载态
+- [x] 实现结构化结果展示
+- [x] 实现复制结果
+- [x] 使用 demo-web 验证 `sdk-web` 的资源加载和对外 API
 
 ## 6. sdk-react-native 实现
-- [ ] 设计 RN 包对外入口
-- [ ] 确认 `peerDependencies`：`react`、`react-native`、`react-native-webview`
-- [ ] 设计 WebView 容器与桥接服务层
-- [ ] 实现统一桥接协议：
-- [ ] 支持 `OCR_READY`
-- [ ] 支持 `OCR_PROGRESS`
-- [ ] 支持 `OCR_RESULT`
-- [ ] 支持 `OCR_ERROR`
-- [ ] 支持 `RECOGNIZE_REQUEST`
-- [ ] 处理 RN 本地图片输入到 WebView 的传递方式
-- [ ] 评估并实现 base64 / 临时 URI 方案
-- [ ] 对接 `sdk-core` 解析结果
-- [ ] 输出 RN 侧服务层接口
-- [ ] 输出 RN 侧可复用组件层接口
+- [x] 设计 RN 包对外入口
+- [x] 确认 `peerDependencies`：`react`、`react-native`、`react-native-webview`
+- [x] 设计 WebView 容器与桥接服务层
+- [x] 实现统一桥接协议：
+- [x] 支持 `OCR_READY`
+- [x] 支持 `OCR_PROGRESS`
+- [x] 支持 `OCR_RESULT`
+- [x] 支持 `OCR_ERROR`
+- [x] 支持 `RECOGNIZE_REQUEST`
+- [x] 处理 RN 本地图片输入到 WebView 的传递方式
+- [x] 评估并实现 base64 / 临时 URI 方案
+- [x] 对接 `sdk-core` 解析结果
+- [x] 输出 RN 侧服务层接口
+- [x] 输出 RN 侧可复用组件层接口
 
 ## 7. demo-native 实现
-- [ ] 初始化 React Native demo
-- [ ] 接入 `react-native-webview`
-- [ ] 实现图片选择
-- [ ] 实现识别主流程 UI
-- [ ] 实现结果展示
-- [ ] 实现复制结果
+- [x] 初始化 React Native demo
+- [x] 接入 `react-native-webview`
+- [x] 实现图片选择
+- [x] 实现识别主流程 UI
+- [x] 实现结果展示
+- [x] 实现复制结果
 - [ ] 在 Android 跑通主流程
 - [ ] 在 iOS 跑通主流程
 - [ ] 使用 demo-native 验证 `sdk-react-native` 资源打包与桥接协议

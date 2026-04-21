@@ -1,0 +1,35 @@
+{
+  "name": "@lf-ocr/sdk-react-native",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "echo sdk-react-native build placeholder",
+    "clean": "echo sdk-react-native clean placeholder",
+    "lint": "echo sdk-react-native lint placeholder",
+    "test": "echo sdk-react-native test placeholder",
+    "typecheck": "echo sdk-react-native typecheck placeholder"
+  },
+  "dependencies": {
+    "@lf-ocr/sdk-core": "file:../sdk-core"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.73",
+    "react-native-webview": ">=13"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@lf-ocr/sdk-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "echo sdk-core build placeholder",
+    "clean": "echo sdk-core clean placeholder",
+    "lint": "echo sdk-core lint placeholder",
+    "test": "echo sdk-core test placeholder",
+    "typecheck": "echo sdk-core typecheck placeholder"
+  }
+}

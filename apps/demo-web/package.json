@@ -1,0 +1,23 @@
+{
+  "name": "@lf-ocr/demo-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "clean": "echo demo-web clean placeholder",
+    "dev": "vite",
+    "lint": "echo demo-web lint placeholder",
+    "test": "echo demo-web test placeholder",
+    "typecheck": "echo demo-web typecheck placeholder"
+  },
+  "dependencies": {
+    "@lf-ocr/sdk-web": "file:../../packages/sdk-web",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.19"
+  }
+}

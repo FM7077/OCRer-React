@@ -158,8 +158,8 @@
 - [ ] 执行 workspace 全量构建
 - [ ] 执行 lint、typecheck、test
 - [ ] 对每个包执行 `npm pack`
-- [ ] 检查 tarball 是否包含 JS、类型、OCR 资源
-- [ ] 将本地 tarball 安装到独立 Web demo 验证
+- [x] 检查 tarball 是否包含 JS、类型、OCR 资源
+- [x] 将本地 tarball 安装到独立 Web demo 验证
 - [ ] 将本地 tarball 安装到独立 RN demo 验证
 - [ ] 验证 README 中最小示例可运行
 - [ ] 输出正式发布 checklist

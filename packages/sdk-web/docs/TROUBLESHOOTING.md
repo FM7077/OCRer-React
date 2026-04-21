@@ -1,5 +1,7 @@
 # Troubleshooting
 
+GitHub: [`FM7077/luciaocr`](https://github.com/FM7077/luciaocr)
+
 ## `ENGINE_INIT_FAILED`
 
 Common causes:

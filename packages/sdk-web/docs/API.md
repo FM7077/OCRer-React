@@ -1,5 +1,7 @@
 # API
 
+GitHub: [`FM7077/luciaocr`](https://github.com/FM7077/luciaocr)
+
 ## `initOCR(options?)`
 
 Initializes the hidden iframe runtime and loads OCR assets.

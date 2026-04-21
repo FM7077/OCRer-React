@@ -1,5 +1,7 @@
 # Changelog
 
+GitHub: [`FM7077/luciaocr`](https://github.com/FM7077/luciaocr)
+
 ## 1.0.0 - 2026-04-21
 
 Initial public release candidate for `@fm7077/luciaocr-r`.

@@ -3,6 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "React Native OCR bridge package for luciaocr.",
+  "license": "MIT",
+  "author": "樊天成",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FM7077/luciaocr.git",
+    "directory": "packages/sdk-react-native"
+  },
+  "homepage": "https://github.com/FM7077/luciaocr/tree/main/packages/sdk-react-native",
+  "bugs": {
+    "url": "https://github.com/FM7077/luciaocr/issues"
+  },
   "main": "./src/index.js",
   "module": "./src/index.js",
   "types": "./src/index.d.ts",

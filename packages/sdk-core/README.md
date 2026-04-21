@@ -2,6 +2,8 @@
 
 > `luciaocr` 的纯逻辑核心层，提供 OCR 结果解析、校验、格式化和统一错误模型
 
+GitHub：[`FM7077/luciaocr`](https://github.com/FM7077/luciaocr)
+
 ## 致敬来源
 
 本项目整体来源于对

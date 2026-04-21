@@ -2,6 +2,8 @@
 
 > 面向浏览器的离线 OCR SDK，内置 PaddleOCR 运行时资源与结构化解析能力
 
+GitHub：[`FM7077/luciaocr`](https://github.com/FM7077/luciaocr)
+
 ## 致敬来源
 
 本包的离线 OCR 运行时封装与资源组织思路，致敬来源项目

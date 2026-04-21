@@ -1,5 +1,7 @@
 # Web Example
 
+GitHub: [`FM7077/luciaocr`](https://github.com/FM7077/luciaocr)
+
 ## Minimal HTML example
 
 ```html

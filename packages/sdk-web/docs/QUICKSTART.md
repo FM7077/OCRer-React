@@ -1,5 +1,7 @@
 # Quick Start
 
+GitHub: [`FM7077/luciaocr`](https://github.com/FM7077/luciaocr)
+
 ## Install
 
 ```bash

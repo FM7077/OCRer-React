@@ -15,12 +15,12 @@
   "author": "樊天成",
   "repository": {
     "type": "git",
-    "url": "https://github.com/FM7077/OCRer-React.git",
+    "url": "https://github.com/FM7077/luciaocr.git",
     "directory": "packages/sdk-web"
   },
-  "homepage": "https://github.com/FM7077/OCRer-React/tree/main/packages/sdk-web",
+  "homepage": "https://github.com/FM7077/luciaocr/tree/main/packages/sdk-web",
   "bugs": {
-    "url": "https://github.com/FM7077/OCRer-React/issues"
+    "url": "https://github.com/FM7077/luciaocr/issues"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",

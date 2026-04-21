@@ -2,6 +2,8 @@
 
 React Native runtime package for `luciaocr`.
 
+GitHub: [`FM7077/luciaocr`](https://github.com/FM7077/luciaocr)
+
 ## Acknowledgement
 
 This package is part of the React-oriented refactor of
